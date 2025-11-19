@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do List</title>
+  <style>
+    :root{
+      --bg:#000;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#06b6d4;
+      --done:#16a34a;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial;
+      min-height:100vh;
+      background:#000;   /* BLACK BACKGROUND */
+      color:#e6eef6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .app{width:100%;max-width:720px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    h1{font-size:20px;margin:0}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .input-row{display:flex;gap:8px;margin-bottom:12px}
+    input.new-task{flex:1;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;font-size:15px}
+    button.add{background:var(--accent);border:none;padding:10px 14px;border-radius:8px;color:#012;cursor:pointer}
+    ul.list{list-style:none;padding:0;margin:0;max-height:360px;overflow:auto}
+    li.item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.03)}
+    li.item .txt{flex:1}
+    li.item.completed .txt{text-decoration:line-through;color:var(--muted)}
+    .actions{display:flex;gap:8px}
+    button.icon{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:6px;border-radius:6px;color:var(--muted);cursor:pointer}
+    .filters{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .filters button{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+    .filters button.active{border-color:var(--accent);color:var(--accent)}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:13px}
+    .editable{background:transparent;border:none;color:inherit;padding:6px 8px;border-radius:6px;width:100%}
+    @media (max-width:520px){.app{padding:8px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>✅ To-Do List</h1>
+      <div id="clock" style="color:var(--muted);font-size:13px"></div>
+    </header>
+
+    <div class="card">
+      <div class="input-row">
+        <input id="newTask" class="new-task" placeholder="Add a task and press + or Enter" autocomplete="off" />
+        <button id="addBtn" class="add">+</button>
+      </div>
+
+      <ul id="list" class="list" aria-live="polite"></ul>
+
+      <div class="meta">
+        <div class="filters" role="tablist">
+          <button data-filter="all" class="active">All</button>
+          <button data-filter="active">Active</button>
+          <button data-filter="completed">Completed</button>
+        </div>
+        <div>
+          <span id="count">0</span> items
+          • <button id="clearCompleted" class="icon" title="Clear completed">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <p style="color:var(--muted);margin-top:10px;font-size:13px">
+      Tip: double-click a task to edit. Changes are saved in your browser (localStorage).
+    </p>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'simple_todo_tasks_v1'
+    const newTaskInput = document.getElementById('newTask')
+    const addBtn = document.getElementById('addBtn')
+    const listEl = document.getElementById('list')
+    const countEl = document.getElementById('count')
+    const filters = Array.from(docu
